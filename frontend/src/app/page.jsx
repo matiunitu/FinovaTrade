@@ -31,7 +31,7 @@ export default function Dashboard() {
 
   // Cargar usuario y favoritos al iniciar
   const fetchFavorites = (token) => {
-    fetch('http://127.0.0.1:5000/api/portfolio/favorites', {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/portfolio/favorites`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
     .then(r => r.json())
@@ -48,7 +48,7 @@ export default function Dashboard() {
       fetchFavorites(token);
     }
 
-    fetch('http://127.0.0.1:5000/api/market/assets')
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/market/assets`)
       .then(res => res.json())
       .then(json => {
         if (json.status === "success") {
@@ -87,7 +87,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (!selectedAsset) return;
     setLoadingChart(true);
-    fetch(`http://127.0.0.1:5000/api/market/history/${selectedAsset.symbol}?range=${timeRange}`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/market/history/$\{selectedAsset.symbol}?range=$\{timeRange}`)
       .then(res => res.json())
       .then(json => {
         if (json.status === "success" && Array.isArray(json.data)) {
@@ -114,8 +114,8 @@ export default function Dashboard() {
     const isFavorited = userFavorites.includes(selectedAsset.symbol);
     const method = isFavorited ? 'DELETE' : 'POST';
     const url = isFavorited 
-      ? `http://127.0.0.1:5000/api/portfolio/favorites/${selectedAsset.symbol}`
-      : `http://127.0.0.1:5000/api/portfolio/favorites`;
+      ? `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/portfolio/favorites/$\{selectedAsset.symbol}`
+      : `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/portfolio/favorites`;
 
     try {
       const res = await fetch(url, {

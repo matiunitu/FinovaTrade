@@ -25,12 +25,12 @@ export default function ProfilePage() {
     setUserPseudo(pseudo);
 
     // Fetch favorites from MongoDB
-    const fetchFavs = fetch('http://127.0.0.1:5000/api/portfolio/favorites', {
+    const fetchFavs = fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/portfolio/favorites`, {
       headers: { 'Authorization': `Bearer ${token}` }
     }).then(r => r.json());
 
     // Fetch master market data from API
-    const fetchMarket = fetch('http://127.0.0.1:5000/api/market/assets').then(r => r.json());
+    const fetchMarket = fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/market/assets`).then(r => r.json());
 
     Promise.all([fetchFavs, fetchMarket])
       .then(([favRes, marketRes]) => {
@@ -90,7 +90,7 @@ export default function ProfilePage() {
                  onClick={async () => {
                    if (!editName) return setIsEditing(false);
                    const token = localStorage.getItem('finovatrade_token');
-                   const res = await fetch('http://127.0.0.1:5000/api/auth/profile', {
+                   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/auth/profile`, {
                       method: 'PUT',
                       headers: {'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json'},
                       body: JSON.stringify({ pseudonym: editName })
