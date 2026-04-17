@@ -87,7 +87,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (!selectedAsset) return;
     setLoadingChart(true);
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/market/history/$\{selectedAsset.symbol}?range=$\{timeRange}`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/market/history/${selectedAsset.symbol}?range=${timeRange}`)
       .then(res => res.json())
       .then(json => {
         if (json.status === "success" && Array.isArray(json.data)) {
@@ -114,7 +114,7 @@ export default function Dashboard() {
     const isFavorited = userFavorites.includes(selectedAsset.symbol);
     const method = isFavorited ? 'DELETE' : 'POST';
     const url = isFavorited 
-      ? `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/portfolio/favorites/$\{selectedAsset.symbol}`
+      ? `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/portfolio/favorites/${selectedAsset.symbol}`
       : `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/portfolio/favorites`;
 
     try {
